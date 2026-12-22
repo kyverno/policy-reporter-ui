@@ -43,7 +43,7 @@ func WithCertificate(path string) ClientOption {
 
 func WithSkipTLS() ClientOption {
 	return func(client *Client) error {
-		client.http.Transport.(*http.Transport).TLSClientConfig.InsecureSkipVerify = true
+		client.http.Transport.(*http.Transport).TLSClientConfig.InsecureSkipVerify = true //nolint:gosec // G402: SkipTLS is an explicit user opt-in
 
 		return nil
 	}
