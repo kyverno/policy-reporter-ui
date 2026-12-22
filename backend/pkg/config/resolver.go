@@ -171,7 +171,7 @@ func (r *Resolver) SetupOIDC(ctx context.Context, engine *gin.Engine) ([]gin.Han
 		client.Transport.(*http.Transport).TLSClientConfig.RootCAs = pool
 	}
 	if oid.SkipTLS {
-		client.Transport.(*http.Transport).TLSClientConfig.InsecureSkipVerify = true
+		client.Transport.(*http.Transport).TLSClientConfig.InsecureSkipVerify = true //nolint:gosec // G402: SkipTLS is an explicit user opt-in
 	}
 
 	client.Transport = api.NewLoggingRoundTripper(client.Transport)
